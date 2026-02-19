@@ -9,10 +9,9 @@ from dotenv import load_dotenv
 # Load .env file
 load_dotenv("/opt/pcca-app/.env")
 
-# Import Base metadata
-from app.models import Base
-
-# Ensure Alembic sees all model modules (avoid circular imports in app/models.py)
+# Import Base + all model modules so metadata is complete for migrations.
+from app.base import Base
+import app.models  # noqa: F401
 import app.models_tuition  # noqa: F401
 
 config = context.config

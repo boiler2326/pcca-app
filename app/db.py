@@ -6,7 +6,7 @@ from typing import Generator
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 
-DB_URL = os.environ.get("PCCA_DB_URL", "sqlite:////opt/pcca-app/pcca.sqlite3")
+DB_URL = os.environ.get("DATABASE_URL") or os.environ.get("PCCA_DB_URL", "sqlite:////opt/pcca-app/pcca.sqlite3")
 
 # SQLite needs check_same_thread=False for FastAPI + threads
 connect_args = {"check_same_thread": False} if DB_URL.startswith("sqlite:") else {}

@@ -17,40 +17,25 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.create_table(
-        "students",
-        sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("first_name", sa.String(length=80), nullable=False),
-        sa.Column("last_name", sa.String(length=80), nullable=False),
-        sa.Column("grade", sa.String(length=20), nullable=False, server_default=""),
-        sa.Column("created_at", sa.DateTime(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(), nullable=False),
-    )
+    bind = op.get_bind()
+    inspector = sa.inspect(bind)
 
-    op.create_table(
-        "tuition_plans",
-        sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("name", sa.String(length=120), nullable=False),
-        sa.Column("amount_annual", sa.String(length=40), nullable=False, server_default=""),
-        sa.Column("notes", sa.Text(), nullable=False, server_default=""),
-        sa.Column("created_at", sa.DateTime(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(), nullable=False),
-    )
-
-    op.create_table(
-        "invoices",
-        sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("student_id", sa.Integer(), sa.ForeignKey("students.id"), nullable=False),
-        sa.Column("description", sa.String(length=200), nullable=False, server_default="Tuition"),
-        sa.Column("amount", sa.Numeric(12, 2), nullable=False),
-        sa.Column("due_date", sa.Date(), nullable=False),
-        sa.Column("status", sa.String(length=20), nullable=False, server_default="open"),
-        sa.Column("created_at", sa.DateTime(), nullable=False),
-        sa.Column("updated_at", sa.DateTime(), nullable=False),
-    )
+    if "students" not in inspector.get_table_names():
+        op.create_table(
+            "students",
+            sa.Column("id", sa.Integer(), primary_key=True),
+            sa.Column("first_name", sa.String(length=80), nullable=False),
+            sa.Column("last_name", sa.String(length=80), nullable=False),
+            sa.Column("grade", sa.String(length=20), nullable=False, server_default=""),
+            sa.Column("created_at", sa.DateTime(), nullable=False),
+            sa.Column("updated_at", sa.DateTime(), nullable=False),
+        )
 
 
 def downgrade() -> None:
-    op.drop_table("invoices")
-    op.drop_table("tuition_plans")
-    op.drop_table("students")
+    bind = op.get_bind()
+    inspector = sa.inspect(bind)
+    table_names = set(inspector.get_table_names())
+
+    if "students" in table_names:
+        op.drop_table("students")

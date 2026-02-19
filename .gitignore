@@ -10,3 +10,13 @@ dist/
 build/
 *.egg-info/
 .alembic.ini
+
+# Local runtime data
+pcca.sqlite3
+*.sqlite3
+/var/lib/pcca-app/
+
+# Local runtime data
+pcca.sqlite3
+*.sqlite3
+/var/lib/pcca-app/

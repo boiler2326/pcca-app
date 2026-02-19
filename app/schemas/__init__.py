@@ -21,3 +21,5 @@ try:
 except Exception:
     # tuition may be mid-refactor; don't prevent app import
     pass
+
+__all__ = [name for name in globals() if not name.startswith("_")]
