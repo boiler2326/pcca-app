@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from datetime import date
 from decimal import Decimal
 
@@ -8,18 +6,22 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.models_tuition import TuitionPlan, Invoice, Payment
+from app.models_tuition import Invoice, Payment, TuitionPlan
 from app.schemas.tuition import (
-    TuitionPlanCreate,
-    TuitionPlanOut,
-    InvoiceOut,
     GenerateInvoicesIn,
+    InvoiceOut,
     PaymentCreate,
     PaymentOut,
+    TuitionPlanCreate,
+    TuitionPlanOut,
 )
+from app.security import require_api_key
 
-router = APIRouter(prefix="/tuition", tags=["tuition"])
-
+router = APIRouter(
+    prefix="/tuition",
+    tags=["tuition"],
+    dependencies=[Depends(require_api_key)],
+)
 
 def _month_add(d: date, months: int) -> date:
     y = d.year + (d.month - 1 + months) // 12
